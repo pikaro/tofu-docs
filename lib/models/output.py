@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from pydantic import BaseModel, computed_field
 
-from lib.common.formatter import format_description, format_validation
+from lib.common.formatter import format_description, format_pre, format_validation
 from lib.common.helper import field_replace, find_prop_in_block
 from lib.const import TERRAFORM_URL
 from lib.models.input import (
@@ -123,7 +123,7 @@ class VariableRow(ItemRow[HclVariableFields]):
         """Return the type of the variable."""
         prop = find_prop_in_block(self._data.block, 'type')
         prop = field_replace('type', prop)
-        return '<pre>' + prop.replace('\n', '<br/>') + '</pre>'
+        return format_pre(prop)
 
     @computed_field
     @property
@@ -139,7 +139,7 @@ class VariableRow(ItemRow[HclVariableFields]):
             return '**required**'
         prop = find_prop_in_block(self._data.block, 'default')
         prop = field_replace('default', prop)
-        return '<pre>' + prop.replace('\n', '<br/>') + '</pre>'
+        return format_pre(prop)
 
     @computed_field
     @property
@@ -164,7 +164,7 @@ class OutputRow(ItemRow[HclOutputFields]):
         """Return the value of the output."""
         prop = find_prop_in_block(self._data.block, 'value')
         prop = field_replace('value', prop)
-        return '<pre>' + prop.replace('\n', '<br/>') + '</pre>'
+        return format_pre(prop)
 
     @computed_field
     @property
