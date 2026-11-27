@@ -32,7 +32,7 @@ Or via `pre-commit`:
 
 ```yaml
 - repo: https://github.com/pikaro/tofu-docs
-  rev: v0.6.5
+  rev: v0.7.0
   hooks:
     - id: tofu-docs
 ```

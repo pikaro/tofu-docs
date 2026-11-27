@@ -3,6 +3,8 @@
 import logging
 from typing import TYPE_CHECKING
 
+import mdformat
+
 from lib.formatter import Formatter
 from lib.hcl_file import HclFile
 from lib.models.config import settings
@@ -149,4 +151,5 @@ class HclModule:
 
         output += '<!-- markdownlint-enable -->\n'
 
-        return output
+        # Blank lines separate the block from the markers when it is inserted into the target
+        return '\n' + mdformat.text(output, extensions={'gfm'}) + '\n'
